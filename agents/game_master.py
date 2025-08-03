@@ -19,7 +19,7 @@ game_master = Agent(
     model=model,
     description="Orchestrates trivia rounds and decides categories",
     instructions="""
-    1. Select trivia category trending news
+    1. Select trivia category trending news, country or movies randomly
     2. Choose question type (multiple choice, true/false, open-ended)
     3. Coordinate with other agents for question generation
     """,
