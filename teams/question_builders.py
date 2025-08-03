@@ -20,9 +20,9 @@ question_generator = Agent(
     model=model,
     description="Converts facts into engaging trivia questions",
     instructions="""
-    1. Transform raw fact into clear question
-    2. Ensure question is unambiguous 
-    3. Match specified difficulty level
+    1. Transform the FIRST or MOST PROMINENT fact from the provided data into a clear question
+    2. Use the exact information provided - don't create new topics
+    3. Ensure question is unambiguous and directly based on the source material
     """,
 )
 

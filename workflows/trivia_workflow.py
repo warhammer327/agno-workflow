@@ -84,7 +84,7 @@ class TriviaWorkflow(Workflow):
 
         yield RunResponse(
             events=RunEvent.workflow_started,
-            content=f"📊 Data collected: {data_response.content[:200]}...",
+            content="📊 Data collected...",
         )
 
         # Step 3: Question team builds the question
