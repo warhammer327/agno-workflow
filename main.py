@@ -1,5 +1,8 @@
+from workflows.trivia_workflow import TriviaWorkflow
+
+
 def main():
-    print("Hello from agno-workflow!")
+    wrkflow = TriviaWorkflow()
 
 
 if __name__ == "__main__":
