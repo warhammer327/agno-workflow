@@ -1,0 +1,61 @@
+-- World Factbook Database Schema - SINGLE FLATTENED TABLE
+-- All data fields using TEXT type for unlimited length
+
+-- Drop existing table if it exists
+DROP TABLE IF EXISTS world_factbook CASCADE;
+
+-- Single flattened table for all country data
+CREATE TABLE world_factbook (
+    id SERIAL PRIMARY KEY,
+    
+    -- Basic Country Information
+    country_code VARCHAR(2) UNIQUE NOT NULL,  -- Keep short for country codes
+    country_name TEXT NOT NULL,
+    conventional_long_form TEXT,
+    conventional_short_form TEXT,
+    local_long_form TEXT,
+    local_short_form TEXT,
+    etymology TEXT,
+    background TEXT,
+    
+    -- Geography
+    location TEXT,
+    geographic_coordinates TEXT,
+    area_land TEXT,
+    area_water TEXT,
+    climate TEXT,
+    terrain TEXT,
+    natural_resources TEXT,
+    
+    -- People and Society
+    population_total TEXT,
+    languages TEXT,
+    religions TEXT,
+    population_growth_rate TEXT,
+    birth_rate TEXT,
+    death_rate TEXT,
+    life_expectancy_total TEXT,
+    
+    -- Government
+    government_type TEXT,
+    capital_name TEXT,
+    independence TEXT,
+    legal_system TEXT,
+    
+    -- Economy
+    economic_overview TEXT,
+    telephones_mobile_cellular_total TEXT,
+    
+    -- Transportation
+    railways_total TEXT,
+    
+    -- Timestamps
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create index on country_code for fast lookups
+CREATE INDEX idx_world_factbook_country_code ON world_factbook(country_code);
+
+-- Create index on country_name for searches
+CREATE INDEX idx_world_factbook_country_name ON world_factbook(country_name);
